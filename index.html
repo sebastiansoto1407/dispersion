@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Dispersión Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="app-shell">
+        <header class="hero">
+            <h1>Diagrama de Dispersión Avanzado</h1>
+            <p>Ingresa, analiza y exporta tus datos con tendencia lineal y métricas en tiempo real.</p>
+        </header>
+
+        <section class="layout">
+            <aside class="panel">
+                <article class="card">
+                    <h2>Ingreso de datos</h2>
+                    <form id="dataForm" class="single-entry">
+                        <div class="input-group">
+                            <label class="field">
+                                <span>X</span>
+                                <input type="text" id="xValue" placeholder="Ejemplo: 12.5" required>
+                            </label>
+                            <label class="field">
+                                <span>Y</span>
+                                <input type="text" id="yValue" placeholder="Ejemplo: 9.8" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Agregar punto</button>
+                    </form>
+
+                    <div class="batch-block">
+                        <label for="bulkInput">Carga multiple (una fila por punto, formato: x,y)</label>
+                        <textarea id="bulkInput" rows="6" placeholder="10,20&#10;12.5,25.1&#10;15,32"></textarea>
+                        <div class="actions-row">
+                            <button id="addBulk" type="button" class="btn btn-secondary">Agregar bloque</button>
+                            <button id="loadSample" type="button" class="btn btn-ghost">Ejemplo</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h2>Configuracion del grafico</h2>
+                    <div class="toggles">
+                        <label><input id="toggleConnection" type="checkbox" checked> Mostrar linea de conexion</label>
+                        <label><input id="toggleTrend" type="checkbox" checked> Mostrar linea de tendencia</label>
+                        <label><input id="toggleGrid" type="checkbox" checked> Mostrar cuadricula</label>
+                    </div>
+                    <div class="actions-row">
+                        <button id="clearAll" type="button" class="btn btn-danger">Limpiar</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h2>Estadisticas</h2>
+                    <div class="stats-grid">
+                        <div class="stat"><span>Total</span><strong id="totalPoints">0</strong></div>
+                        <div class="stat"><span>Promedio X</span><strong id="meanX">0</strong></div>
+                        <div class="stat"><span>Promedio Y</span><strong id="meanY">0</strong></div>
+                        
+                    </div>
+                </article>
+            </aside>
+
+            <section class="panel">
+                <article class="card chart-card">
+                    <div class="chart-top">
+                        <h2>Visualizacion</h2>
+                        <p id="equationText">Ecuacion: y = 0x + 0</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="scatterChart" aria-label="Grafico de dispersion"></canvas>
+                    </div>
+                    <div class="insights" id="insights">
+                        <div class="insight-item">R2: <strong id="r2Value">0</strong></div>
+                        <div class="insight-item">Min X: <strong id="minX">0</strong></div>
+                        <div class="insight-item">Max X: <strong id="maxX">0</strong></div>
+                        <div class="insight-item">Min Y: <strong id="minY">0</strong></div>
+                        <div class="insight-item">Max Y: <strong id="maxY">0</strong></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="table-head">
+                        <h2>Tabla de puntos</h2>
+                        <p>Control individual de cada dato registrado.</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>X</th>
+                                    <th>Y</th>
+                                    <th>Accion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr class="empty-row">
+                                    <td colspan="4">Aun no hay puntos cargados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
